@@ -1,8 +1,42 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { getWhatsAppUrl } from '../constants/contact';
 
 export const FloatingWhatsApp: React.FC = () => {
   const whatsappUrl = getWhatsAppUrl();
+  const [isHidden, setIsHidden] = useState(false);
+
+  useEffect(() => {
+    let isIntersectingAgenda = false;
+
+    const checkVisibility = () => {
+      const isMobile = window.innerWidth < 640;
+      setIsHidden(isMobile && isIntersectingAgenda);
+    };
+
+    const target = document.getElementById('agendar') || document.getElementById('contacto');
+    if (!target) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          isIntersectingAgenda = entry.isIntersecting;
+          checkVisibility();
+        });
+      },
+      {
+        threshold: 0.05,
+      }
+    );
+
+    observer.observe(target);
+
+    window.addEventListener('resize', checkVisibility);
+
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('resize', checkVisibility);
+    };
+  }, []);
 
   return (
     <a
@@ -10,7 +44,11 @@ export const FloatingWhatsApp: React.FC = () => {
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Contacto directo por WhatsApp"
-      className="fixed bottom-6 right-6 z-[9999] w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-2xl hover:scale-110 active:scale-95 transition-all duration-300 group hover:rotate-12"
+      className={`fixed bottom-6 right-6 z-[9999] w-14 h-14 rounded-full bg-emerald-500 text-white flex items-center justify-center shadow-2xl transition-all duration-300 group hover:rotate-12 ${
+        isHidden
+          ? 'opacity-0 pointer-events-none translate-y-8 scale-75'
+          : 'opacity-100 pointer-events-auto translate-y-0 scale-100 hover:scale-110 active:scale-95'
+      }`}
       style={{
         boxShadow: '0 8px 25px rgba(16, 185, 129, 0.4)',
       }}
