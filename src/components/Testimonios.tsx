@@ -49,7 +49,7 @@ export const Testimonios: React.FC = () => {
   const stats = [
     { icon: 'fa-user-shield', label: 'Atención personal en cada consulta' },
     { icon: 'fa-bolt', label: 'Respuesta en menos de 2 horas' },
-    { icon: 'fa-hand-holding-heart', label: 'Consulta inicial gratuita' },
+    { icon: 'fa-map-location-dot', label: 'Atención en todo el país' },
     { icon: 'fa-lock', label: 'Confidencialidad total' },
   ];
 
